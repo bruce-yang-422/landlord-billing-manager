@@ -162,7 +162,7 @@ test('disabled units disappear from credit UI and return with their data when re
   }
   const flatten = el => el.textContent + (el.children || []).map(flatten).join(' ');
   h.ctx.setUtilityEnabled('6F', false);
-  for (const id of ['utilityBalances', 'utilityHistory', 'utilityPending', 'utilityUnit', 'utilityFloorFilter']) assert.doesNotMatch(flatten(h.elements[id]), /6 樓/);
+  for (const id of ['utilityBalances', 'utilityHistory', 'utilityPending', 'utilityUnit', 'utilityFloorFilter']) assert.doesNotMatch(flatten(h.elements[id]), /B 戶/);
   assert.equal(h.elements.utilityFloorFilter.value, 'all');
   assert.equal(h.elements.utilityUnit.value, '5F');
   assert.equal(h.ctx.utilityBalance('6F'), 2200);
@@ -173,7 +173,7 @@ test('disabled units disappear from credit UI and return with their data when re
   h.ctx.setUtilityEnabled('6F', true);
   assert.equal(h.elements.utilityEmpty.hidden, true);
   assert.equal(h.elements.utilityWorkspace.hidden, false);
-  assert.match(flatten(h.elements.utilityHistory), /6 樓/);
+  assert.match(flatten(h.elements.utilityHistory), /B 戶/);
   assert.equal(JSON.stringify(h.data().records), before);
 });
 

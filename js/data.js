@@ -25,7 +25,7 @@ let appData = {
   units: [
     {
       id: '5F',
-      label: '5 樓',
+      label: 'A 戶',
       rent: 0,
       persons: 1,
       bankName: '',
@@ -38,7 +38,7 @@ let appData = {
     },
     {
       id: '6F',
-      label: '6 樓',
+      label: 'B 戶',
       rent: 0,
       persons: 1,
       bankName: '',

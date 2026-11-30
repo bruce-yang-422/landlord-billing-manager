@@ -27,7 +27,7 @@ function meterAlignmentNote(first, last, from, to, result) {
     `實際抄表：${first.date}／${n(first.reading)} 度`, `實際抄表：${last.date}／${n(last.reading)} 度`,
     `相隔 ${result.actualDays} 天，用電 ${n(result.actualUsage)} 度`,
     `日均用電：${n(result.actualUsage)} ÷ ${result.actualDays} ≈ ${n(result.dailyUsage)} 度`,
-    `6F 本期用電：${n(result.actualUsage)} ÷ ${result.actualDays} × ${result.billingDays} ≈ ${n(result.usage)} 度`,
+    `本期分表用電：${n(result.actualUsage)} ÷ ${result.actualDays} × ${result.billingDays} ≈ ${n(result.usage)} 度`,
     result.estimated ? '按每日平均用電估算；計算保留完整精度。' : '抄表日期已與計費邊界對齊。'].join('\n');
 }
 

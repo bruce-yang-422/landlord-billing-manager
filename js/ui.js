@@ -121,7 +121,7 @@ function currentBillDraft() {
     if (!document.getElementById('reading6Prev')?.value || !document.getElementById('reading6Curr')?.value) throw new Error('請選擇台電計費期間的起始與結束抄表紀錄。');
     alignment = currentMeterAlignment();
     const usage = alignment.usage;
-    if (usage < 0 || usage > totalUnits) throw new Error('6F 用電量須介於 0 與台電總度數之間。');
+    if (usage < 0 || usage > totalUnits) throw new Error('分表用電量須介於 0 與台電總度數之間。');
     period = currentBillingSeason();
     split = calcProgressiveSplit(totalBill, totalUnits, usage, period);
   }
@@ -190,7 +190,7 @@ function saveBill(unitId) {
   const unit = draft.units.find(row => row.id === unitId);
   if (!unit) return;
   if (appData.records.some(row => row.unitId === unitId && row.date === billDate) &&
-      !confirm('這個樓層在同一天已有帳單。再次存檔會新增帳單並再次抵扣水電費，確定繼續？')) return;
+      !confirm('這個戶別在同一天已有帳單。再次存檔會新增帳單並再次抵扣水電費，確定繼續？')) return;
   const record = buildRecord(unitId, billDate, unit.fee, unit.usage, unit.water, unit.extras, unit.selected, draft.waterChargeEnabled, unit.rentChargeEnabled);
   record.currentNote = document.getElementById(`${unitId}_currentNote`)?.value || '';
   if (draft.waterSettlement.note) {
@@ -268,7 +268,7 @@ function generateReport(record) {
     r += `⚡ 電費計算（累進分攤）\n`;
     r += `台電帳單：$${s.totalBill.toLocaleString()}｜總用電：${s.totalUnits} 度\n`;
     r += `本戶用電：${Number(myUsage.toFixed(2))} 度（佔 ${((myUsage/s.totalUnits)*100).toFixed(1)}%）\n`;
-    if (record.unitId === '5F') r += `6F 用電：${Number(s.e6.toFixed(2))} 度\n`;
+    if (record.unitId === '5F') r += `${getUnit('6F').label} 用電：${Number(s.e6.toFixed(2))} 度\n`;
     r += `本戶電費：$${record.electricity.fee.toLocaleString()}\n\n`;
   }
   if (!structuredNotes && record.unitId === '6F' && record.electricity?.prevReading != null && record.electricity?.currReading != null) {
@@ -384,7 +384,7 @@ function renderHistory() {
     return el;
   };
   if (!records.length) {
-    wall.append(node('p', 'history-empty', historyFilter === 'all' ? '尚無歷史帳單，儲存帳單後會顯示在這裡。' : '此樓層尚無歷史帳單。'));
+    wall.append(node('p', 'history-empty', historyFilter === 'all' ? '尚無歷史帳單，儲存帳單後會顯示在這裡。' : '此戶別尚無歷史帳單。'));
     return;
   }
   let tableBody;
@@ -393,7 +393,7 @@ function renderHistory() {
     const caption = node('caption', 'screen-hint', '歷史帳單費用比較（元）；窄螢幕可左右滑動。');
     const head = node('thead');
     const headings = node('tr');
-    ['日期', '樓層', '租金', '電費', '水費', '瓦斯', '管理費', '其他', '儲值抵扣', '應收總額', '明細與操作'].forEach(label => {
+    ['日期', '戶別', '租金', '電費', '水費', '瓦斯', '管理費', '其他', '儲值抵扣', '應收總額', '明細與操作'].forEach(label => {
       const th = node('th', '', label); th.scope = 'col'; headings.append(th);
     });
     head.append(headings);
@@ -443,11 +443,11 @@ function renderHistory() {
     if (split) {
       for (const [label, key, format] of [
         ['台電帳單金額', 'totalBill', amount], ['台電總度數', 'totalUnits', number],
-        ['5F 用電度數', 'e5', number], ['6F 用電度數', 'e6', number],
-        ['5F 理論電費', 'c5Theory', amount], ['6F 理論電費', 'c6Theory', amount],
+        [`${getUnit('5F').label} 用電度數`, 'e5', number], [`${getUnit('6F').label} 用電度數`, 'e6', number],
+        [`${getUnit('5F').label} 理論電費`, 'c5Theory', amount], [`${getUnit('6F').label} 理論電費`, 'c6Theory', amount],
         ['電費差額', 'deltaC', amount],
-        ['5F 分攤比例', 'ratio5', v => v == null ? '未記錄' : (v * 100).toFixed(2) + '%'],
-        ['6F 分攤比例', 'ratio6', v => v == null ? '未記錄' : (v * 100).toFixed(2) + '%']
+        [`${getUnit('5F').label} 分攤比例`, 'ratio5', v => v == null ? '未記錄' : (v * 100).toFixed(2) + '%'],
+        [`${getUnit('6F').label} 分攤比例`, 'ratio6', v => v == null ? '未記錄' : (v * 100).toFixed(2) + '%']
       ]) row(list, label, format(split[key]));
     }
     row(list, '固定備註（存檔內容）', record.tenantNote === undefined ? '舊帳單未保存，報表沿用目前設定' : record.tenantNote || '無');

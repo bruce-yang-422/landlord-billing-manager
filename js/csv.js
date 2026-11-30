@@ -203,7 +203,7 @@ function backupFromCsv(text) {
     else if (kind === '水電儲值') (data.utilityDeposits ??= []).push({ id: object.id, unitId: object.unitId, date: object.date, amount: object.amount, note: object.note || '' });
     else if (kind === '抄表清單') data.meterReadings ??= [];
     else if (kind === '抄表') {
-      if (object.unitId !== '6F') throw new Error('抄表紀錄必須為 6F');
+      if (object.unitId !== '6F') throw new Error('抄表紀錄必須屬於分表戶');
       (data.meterReadings ??= []).push({ id: object.id, date: object.date, reading: object.electricity?.currReading });
     } else throw new Error('資料類型必須為房客設定、帳單或抄表');
   }
@@ -239,7 +239,7 @@ function validateBackup(data) {
     if (sorted.some((row, i) => i > 0 && row.reading < sorted[i - 1].reading)) throw new Error('抄表讀數必須依日期遞增或相同');
   }
   for (const unit of data.units || []) {
-    if (!unit || !validUnit(unit.id) || unitIds.has(unit.id) || !numeric(unit.rent) || !numeric(unit.persons)) throw new Error('房客設定格式錯誤或樓層重複');
+    if (!unit || !validUnit(unit.id) || unitIds.has(unit.id) || !numeric(unit.rent) || !numeric(unit.persons)) throw new Error('房客設定格式錯誤或戶別重複');
     if (unit.utilityEnabled !== undefined && typeof unit.utilityEnabled !== 'boolean') throw new Error('儲值功能開關格式錯誤');
     unitIds.add(unit.id);
     if (!optionalDate(unit.moveInDate)) throw new Error('入住日期格式錯誤');

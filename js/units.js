@@ -54,6 +54,7 @@ function saveUnitSettings() {
 
     return {
       ...unit,
+      label: document.getElementById(`${unit.id}_label`) ? get('label').trim() || (unit.id === '5F' ? 'A 戶' : 'B 戶') : unit.label,
       utilityEnabled: document.getElementById(`${unit.id}_utilityEnabled`)?.checked ?? (unit.utilityEnabled !== false),
       rent:          getNum('rent'),
       persons:       getNum('persons'),
@@ -73,6 +74,7 @@ function saveUnitSettings() {
   }
   catch (error) { alert('設定未儲存：' + error.message); return; }
   appData.units = units;
+  renderUnitNames();
   if (typeof renderUtilityDeposits === 'function') renderUtilityDeposits();
   if (typeof renderHistory === 'function') renderHistory();
   alert('✅ 房客設定已儲存！');
@@ -81,7 +83,14 @@ function saveUnitSettings() {
 }
 
 // 將 units 設定填入設定面板
+function renderUnitNames() {
+  document.querySelectorAll?.('[data-unit-name]').forEach(element => {
+    element.textContent = getUnit(element.dataset.unitName)?.label ?? '';
+  });
+}
+
 function fillUnitSettingsForm() {
+  renderUnitNames();
   appData.units.forEach(unit => {
     const set = (field, value) => {
       const el = document.getElementById(`${unit.id}_${field}`);
@@ -89,6 +98,7 @@ function fillUnitSettingsForm() {
     };
     const toggle = document.getElementById(`${unit.id}_utilityEnabled`);
     if (toggle) toggle.checked = unit.utilityEnabled !== false;
+    set('label',         unit.label);
     set('rent',          unit.rent);
     set('persons',       unit.persons);
     set('moveInDate',    unit.moveInDate);

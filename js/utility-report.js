@@ -1,7 +1,7 @@
 // 僅讀取已存檔的實際儲值及抵扣，不把待抵扣費用當成扣款。
 function buildUtilityStatement(unitId) {
   const unit = getUnit(unitId);
-  if (!unit) throw new Error('請選擇有效樓層。');
+  if (!unit) throw new Error('請選擇有效戶別。');
   const entries = utilityLedgerRows(unitId).sort((a, b) => a.date.localeCompare(b.date) ||
     (a.type === b.type ? Number(a.id) - Number(b.id) : a.type === 'deposit' ? -1 : 1));
   const rows = [];

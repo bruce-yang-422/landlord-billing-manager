@@ -20,7 +20,7 @@ function availableRecordCredit(record, selected = DEFAULT_CREDIT_ITEMS) {
 function applyUtilityCreditToRecord(id, selected = DEFAULT_CREDIT_ITEMS) {
   const record = appData.records.find(row => String(row.id) === String(id));
   if (!record) return;
-  if (!utilityEnabled(record.unitId)) { alert('此樓層已停用儲值，請先開啟儲值功能。'); return; }
+  if (!utilityEnabled(record.unitId)) { alert('此戶別已停用儲值，請先開啟儲值功能。'); return; }
   const plan = planRecordCredit(record, selected);
   const credit = plan.credit;
   if (credit <= 0) { alert('請勾選尚未抵扣的費用，並確認有儲值餘額。'); return; }
@@ -39,7 +39,7 @@ function applyUtilityCreditToRecord(id, selected = DEFAULT_CREDIT_ITEMS) {
 
 function saveUtilityDeposit() {
   const unitId = document.getElementById('utilityUnit').value;
-  if (!utilityEnabled(unitId)) { alert('此樓層已停用儲值，請先開啟儲值功能。'); return; }
+  if (!utilityEnabled(unitId)) { alert('此戶別已停用儲值，請先開啟儲值功能。'); return; }
   const date = document.getElementById('utilityDate').value;
   const amount = Number(document.getElementById('utilityAmount').value);
   const note = document.getElementById('utilityNote').value.trim();
@@ -118,7 +118,7 @@ function renderUtilityDeposits() {
     const previous = select.value;
     select.replaceChildren();
     if (includeAll) {
-      const option = node('option', '', '全部樓層'); option.value = 'all'; select.append(option);
+      const option = node('option', '', '全部戶別'); option.value = 'all'; select.append(option);
     }
     for (const unit of enabledUnits) {
       const option = node('option', '', unit.label); option.value = unit.id; select.append(option);
