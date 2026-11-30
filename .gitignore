@@ -213,3 +213,6 @@ landlord-billing-backup*.csv
 
 # 本機帳單、個資及帳務來源，整個目錄不納入版本控制
 /data/
+
+# Claude Code 本機設定
+.claude/
